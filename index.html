@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ই-কমার্স প্রোডাক্ট পেজ - আইটি জোন</title>
+    
+    <link rel="icon" type="image/png" href="Logo-1.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f6;
+            color: #333;
+            padding: 20px;
+        }
+
+        /* হেডার স্টাইল */
+        .header-bar {
+            background-color: #f57224;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* লোগো ও দোকানের নাম একসাথে রাখার জন্য কন্টেইনার */
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* লোগোর সাইজ এবং স্টাইল */
+        .brand-logo {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 4px;
+            background-color: white;
+            padding: 2px;
+        }
+
+        .header-bar .shop-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header-bar .login-btn {
+            background: white;
+            color: #f57224;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .header-bar .login-btn:hover {
+            background: #ffe6d6;
+        }
+
+        /* ফুল পেজ লেআউট */
+        .container {
+            display: flex;
+            max-width: 100%;
+            margin: 0 auto;
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        /* সাইডবার স্টাইল */
+        .sidebar {
+            width: 260px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #f57224;
+            border-bottom: 2px solid #f57224;
+            padding-bottom: 5px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-size: 15px;
+            transition: all 0.2s;
+            display: block;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            color: #fff;
+            background-color: #f57224;
+            font-weight: bold;
+        }
+
+        /* গুগল অ্যাডসেন্স বক্স */
+        .adsense-sidebar-box {
+            margin-top: 25px;
+            padding: 10px;
+            background-color: #fafafa;
+            border: 1px dashed #bbb;
+            text-align: center;
+            border-radius: 6px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* মেইন কন্টেন্ট ও সার্চ বার */
+        .main-content {
+            flex: 1;
+        }
+
+        .top-bar {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #f57224;
+        }
+
+        .search-box button {
+            padding: 10px 20px;
+            background-color: #f57224;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .search-box button:hover {
+            background-color: #d45d1b;
+        }
+
+        .search-result-text {
+            font-size: 15px;
+            color: #666;
+        }
+
+        /* প্রোডাক্ট গ্রিড ও কার্ড স্টাইল */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background-color: #f9f9f9;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #212121;
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            text-align: left;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #f57224;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        /* অ্যাডমিন অ্যাকশন বাতন */
+        .admin-actions {
+            display: none;
+            gap: 5px;
+            margin-top: 10px;
+            z-index: 5;
+        }
+
+        .btn-edit { background: #4caf50; color: white; border: none; padding: 5px; cursor: pointer; border-radius: 4px; flex: 1;}
+        .btn-delete { background: #f44336; color: white; border: none; padding: 5px; cursor: pointer; border-radius: 4px; flex: 1;}
+
+        /* অ্যাডমিন প্যানেল বক্স */
+        .admin-panel {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .admin-panel h3 { margin-bottom: 15px; color: #333; }
+        .admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .admin-form input, .admin-form select, .admin-form textarea { padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 100%; }
+        .admin-form textarea { grid-column: span 2; }
+        
+        /* ইমেজ আপলোড ফিল্ড কন্টেইনার */
+        .image-upload-group {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: #fdfdfd;
+            padding: 10px;
+            border: 1px dashed #f57224;
+            border-radius: 6px;
+        }
+        .upload-box {
+            display: flex;
+            flex-direction: column;
+            font-size: 11px;
+            gap: 4px;
+        }
+        .upload-box label { font-weight: bold; color: #555; }
+
+        .admin-form button.submit-btn { grid-column: span 2; padding: 10px; background: #f57224; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+        /* পপআপ (Modal) স্টাইল */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-container {
+            background: #fff;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            padding: 25px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close-modal-btn:hover {
+            color: #333;
+        }
+
+        .section {
+            padding: 15px 0;
+            border-bottom: 2px solid #eee;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .product-main {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .product-image-container {
+            flex: 1;
+            min-width: 280px;
+        }
+        .main-image {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .thumb-img {
+            flex: 1;
+            height: 60px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .thumb-img.active {
+            border-color: #f57224;
+        }
+
+        .product-info {
+            flex: 1.5;
+            min-width: 280px;
+        }
+        .modal-product-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .modal-price {
+            font-size: 26px;
+            color: #f57224;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            flex: 1;
+            text-align: center;
+        }
+        .btn-buy { background-color: #26abd4; color: white; }
+        .btn-cart { background-color: #f57224; color: white; }
+
+        .details-title {
+            font-size: 16px;
+            background: #f8f8f8;
+            padding: 8px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .highlights-list {
+            list-style-type: disc;
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-contact {
+            margin-top: 20px;
+            padding: 15px;
+            background: #222;
+            color: #fff;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer-contact a { color: #26abd4; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .product-main { flex-direction: column; }
+            .admin-form { grid-template-columns: 1fr; }
+            .admin-form textarea { grid-column: span 1; }
+            .image-upload-group { grid-template-columns: 1fr 1fr; grid-column: span 1; }
+        }
+    </style>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+        // !!! এখানে আপনার Firebase কনসোল থেকে পাওয়া নিজস্ব Config কোড বসান !!!
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            databaseURL: "YOUR_DATABASE_URL",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // গ্লোবাল অবজেক্টে ফায়ারবেসের ফাংশনগুলো অ্যাসাইন করা যাতে সাধারণ স্ক্রিপ্ট থেকে অ্যাক্সেস করা যায়
+        window.dbRef = ref;
+        window.dbSet = set;
+        window.dbRemove = remove;
+        window.database = db;
+
+        // ছবি ImgBB-তে আপলোড হবে (ফ্রি, কার্ড লাগে না), Database-এ শুধু URL সেভ হবে
+        // নিচে আপনার নিজের ImgBB API Key বসান: https://api.imgbb.com/ থেকে পাবেন
+        window.IMGBB_API_KEY = "baddd3e212e27a46413ee096629b767b";
+
+
+        // ডাটাবেজ থেকে রিয়েলটাইম ডেটা লোড করার লিসেনার
+        const productsCountRef = ref(db, 'products');
+        onValue(productsCountRef, (snapshot) => {
+            const data = snapshot.val();
+            // ডাটাবেজে যদি কোনো ডেটা না থাকে তবে ডেমো ডেটা সেট হবে
+            if (!data) {
+                window.productsData = {
+                    "1": {
+                        title: "Bashundhara A4 65 GSM Paper 500 Sheets for Printing and Writing",
+                        price: "৳ 530",
+                        category: "paper",
+                        searchName: "বসুন্ধরা a4 ৬৫ জিএসএম পেপার",
+                        images: ["https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=600"],
+                        highlights: ["A4 Size – 210 x 297 mm", "65 GSM – Lightweight Copy Paper", "500 Sheets per Ream"],
+                        description: "Experience smooth and efficient printing with Bashundhara A4 65 GSM Paper."
+                    }
+                };
+                // প্রথমবার ডাটাবেজে ইনিশিয়াল ডেটা পুশ করার জন্য
+                set(ref(db, 'products'), window.productsData);
+            } else {
+                window.productsData = data;
+            }
+            // ডেটা আসার পর পেজে রেন্ডার হবে
+            if (typeof renderProducts === "function") {
+                renderProducts();
+            }
+        });
+    </script>
+</head>
+<body>
+
+<header class="header-bar">
+    <div class="brand-container">
+        <img src="Logo-1.png" alt="Logo" class="brand-logo">
+        <div class="shop-name">আইটি জোন</div>
+    </div>
+    <button class="login-btn" id="loginBtn" onclick="toggleLogin()">🔐 Login</button>
+</header>
+
+<div class="container">
+    
+    <aside class="sidebar">
+        <h3>ক্যাটাগরি</h3>
+        <ul id="category-list">
+            <li><a href="#" class="active" data-category="all">সব পণ্য</a></li>
+            <li><a href="#" data-category="biye">বিবাহ কার্ড</a></li>
+            <li><a href="#" data-category="khatna">সুন্নতে খাৎনা</a></li>
+            <li><a href="#" data-category="halkhata">হালখাতা কার্ড</a></li>
+            <li><a href="#" data-category="onusthan">অনুষ্ঠানের কার্ড</a></li>
+            <li><a href="#" data-category="website">ওয়েবসাইট</a></li>
+            <li><a href="#" data-category="keyboard">কিবোর্ড</a></li>
+            <li><a href="#" data-category="mouse">মাউস</a></li>
+            <li><a href="#" data-category="paper">পেপার</a></li>
+            <li><a href="#" data-category="computer-parts">কম্পিউটার যন্ত্রাংশ</a></li>
+            <li><a href="#" data-category="other">অন্যান্য</a></li>
+        </ul>
+
+        <div class="adsense-sidebar-box">
+            <p style="margin-bottom: 10px; font-weight: bold; color: #999;">Advertisement</p>
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5642489136839897" crossorigin="anonymous"></script>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="admin-panel" id="adminPanel">
+            <h3 id="formTitle">নতুন পণ্য যোগ করুন</h3>
+            <form class="admin-form" id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="prodId">
+                <input type="text" id="prodTitle" placeholder="পণ্যের পুরো নাম" required>
+                <input type="text" id="prodPrice" placeholder="মূল্য (যেমন: ৳ ৫০০)" required>
+                <input type="text" id="prodSearchName" placeholder="সার্চ করার নাম (যেমন: কিবোর্ড, পেপার)" required>
+                <select id="prodCategory" required>
+                    <option value="paper">পেপার</option>
+                    <option value="biye">বিবাহ কার্ড</option>
+                    <option value="khatna">সুন্নতে খাৎনা</option>
+                    <option value="halkhata">হালখাতা কার্ড</option>
+                    <option value="onusthan">অনুষ্ঠানের কার্ড</option>
+                    <option value="website">ওয়েবসাইট</option>
+                    <option value="keyboard">কিবোর্ড</option>
+                    <option value="mouse">মাউস</option>
+                    <option value="computer-parts">কম্পিউটার যন্ত্রাংশ</option>
+                    <option value="other">অন্যান্য</option>
+                </select>
+                <input type="text" id="prodHighlights" placeholder="হাইলাইটস (কমা দিয়ে দিয়ে লিখুন)" required>
+                
+                <div class="image-upload-group">
+                    <div class="upload-box">
+                        <label>প্রধান ছবি *</label>
+                        <input type="file" id="imgMain" accept="image/*">
+                    </div>
+                    <div class="upload-box">
+                        <label>অতিরিক্ত ছবি ১</label>
+                        <input type="file" id="imgSub1" accept="image/*">
+                    </div>
+                    <div class="upload-box">
+                        <label>অতিরিক্ত ছবি ২</label>
+                        <input type="file" id="imgSub2" accept="image/*">
+                    </div>
+                    <div class="upload-box">
+                        <label>অতিরিক্ত ছবি ৩</label>
+                        <input type="file" id="imgSub3" accept="image/*">
+                    </div>
+                </div>
+
+                <textarea id="prodDesc" rows="3" placeholder="পণ্যের বিস্তারিত বিবরণ..." required></textarea>
+                <button type="submit" class="submit-btn" id="formSubmitBtn">সংযোজন করুন</button>
+            </form>
+        </div>
+
+        <div class="top-bar">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="পণ্য খুঁজুন (যেমন: পেপার, কিবোর্ড, কার্ড)...">
+                <button id="search-btn">সার্চ করুন</button>
+            </div>
+            <div class="search-result-text" id="result-count">০ টি পণ্য পাওয়া গেছে</div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="productModal">
+    <div class="modal-container">
+        <button class="close-modal-btn" onclick="closeModal()">&times;</button>
+        
+        <div class="section product-main">
+            <div class="product-image-container">
+                <img id="modalMainImg" class="main-image" src="" alt="Product Image">
+                <div class="thumbnail-gallery">
+                    <img class="thumb-img active" id="mThumb1" src="" onclick="changeModalImage(this)">
+                    <img class="thumb-img" id="mThumb2" src="" onclick="changeModalImage(this)">
+                    <img class="thumb-img" id="mThumb3" src="" onclick="changeModalImage(this)">
+                    <img class="thumb-img" id="mThumb4" src="" onclick="changeModalImage(this)">
+                </div>
+            </div>
+            
+            <div class="product-info">
+                <div id="modalTitle" class="modal-product-title">লোডিং...</div>
+                <div id="modalPrice" class="modal-price">৳ ০</div>
+                <p><strong>Color family:</strong> White</p>
+                <p style="margin-top: 5px;"><strong>Quantity:</strong> 1</p>
+                <div class="btn-group">
+                    <button class="btn btn-buy" onclick="sendWhatsApp('Buy Now')">Buy Now</button>
+                    <button class="btn btn-cart" onclick="sendWhatsApp('Add to Cart')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="details-title">Product Details</div>
+            <div style="padding: 5px 0;">
+                <h3 style="font-size: 16px; margin-bottom: 5px;">Highlights:</h3>
+                <ul class="highlights-list" id="modalHighlights"></ul>
+                
+                <h3 style="font-size: 16px; margin-top: 15px; margin-bottom: 5px;">Product Description:</h3>
+                <p style="line-height: 1.5; font-size: 14px;" id="modalDesc"></p>
+            </div>
+        </div>
+
+        <div class="footer-contact">
+            <strong>যোগাযোগ:</strong> উপজেলা পরিষদ মার্কেট, থানা রোড, হাসান মোবাইল সংলগ্ন, বালিয়াডাঙ্গী, ঠাকুরগাঁও। <br>
+            <strong>WhatsApp:</strong> <a href="https://wa.me/8801737550239" target="_blank">01737550239</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // উইন্ডো অবজেক্টে গ্লোবাল ভ্যারিয়েবল ডিক্লেয়ার করা
+    window.productsData = {};
+    let isAdminLoggedIn = false;
+
+    function renderProducts() {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = '';
+        
+        if(!window.productsData || Object.keys(window.productsData).length === 0) return;
+
+        Object.keys(window.productsData).forEach(id => {
+            const product = window.productsData[id];
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.setAttribute('data-id', id);
+            card.setAttribute('data-category', product.category);
+            card.setAttribute('data-name', product.searchName);
+            card.setAttribute('onclick', `cardClick(event, '${id}')`);
+
+            const mainImg = product.images && product.images[0] ? product.images[0] : 'https://via.placeholder.com/220';
+
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${mainImg}" alt="${product.title}">
+                </div>
+                <div class="product-title">${product.title}</div>
+                <div class="product-price">${product.price}</div>
+                <div class="admin-actions" id="actions-${id}" style="display: ${isAdminLoggedIn ? 'flex' : 'none'}">
+                    <button class="btn-edit" onclick="editProduct(event, '${id}')">✏️ এডিট</button>
+                    <button class="btn-delete" onclick="deleteProduct(event, '${id}')">❌ ডিলিট</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        filterProducts();
+    }
+
+    function cardClick(event, id) {
+        if(event.target.tagName === 'BUTTON') return;
+        openProductDetails(id);
+    }
+
+    function toggleLogin() {
+        if (!isAdminLoggedIn) {
+            let userId = prompt("Admin User ID দিন:");
+            let password = prompt("Admin Password দিন:");
+
+            if (userId === "25800" && password === "123456") {
+                isAdminLoggedIn = true;
+                document.getElementById('loginBtn').innerText = "🔓 Logout";
+                document.getElementById('adminPanel').style.display = "block";
+                alert("অ্যাডমিন হিসেবে সফলভাবে লগইন করেছেন!");
+                renderProducts();
+            } else {
+                alert("ভুল আইডি অথবা পাসওয়ার্ড!");
+            }
+        } else {
+            isAdminLoggedIn = false;
+            document.getElementById('loginBtn').innerText = "🔐 Login";
+            document.getElementById('adminPanel').style.display = "none";
+            alert("লগআউট করা হয়েছে।");
+            renderProducts();
+        }
+    }
+
+    function fileToToDataURL(file) {
+        return new Promise((resolve) => {
+            if (!file) resolve(null);
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // ছবি ImgBB-তে আপলোড করে শুধু ছবির URL রিটার্ন করে।
+    // এতে Database-এ ভারী Base64 ডেটা জমা না হয়ে শুধু একটা ছোট লিংক জমা হয়,
+    // ফলে আপনি প্রায় আনলিমিটেড পণ্য/ছবি স্টক করতে পারবেন। (ImgBB সম্পূর্ণ ফ্রি, কোনো কার্ড লাগে না)
+    async function uploadImageToStorage(file, productId, slot) {
+        if (!file) return null;
+        if (!window.IMGBB_API_KEY || window.IMGBB_API_KEY === "YOUR_IMGBB_API_KEY") {
+            throw new Error("ImgBB API Key এখনো বসানো হয়নি!");
+        }
+        const dataUrl = await fileToToDataURL(file);
+        // ImgBB-র জন্য শুধু base64 অংশটুকু লাগবে (data:image/...;base64, প্রিফিক্স বাদে)
+        const base64Data = dataUrl.split(',')[1];
+
+        const formData = new FormData();
+        formData.append('image', base64Data);
+
+        const response = await fetch(`https://api.imgbb.com/1/upload?key=${window.IMGBB_API_KEY}`, {
+            method: 'POST',
+            body: formData
+        });
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error((result.error && result.error.message) || "ImgBB-তে আপলোড ব্যর্থ হয়েছে");
+        }
+        return result.data.url;
+    }
+
+    async function saveProduct(e) {
+        e.preventDefault();
+        const id = document.getElementById('prodId').value;
+        const title = document.getElementById('prodTitle').value;
+        const price = document.getElementById('prodPrice').value;
+        const searchName = document.getElementById('prodSearchName').value;
+        const category = document.getElementById('prodCategory').value;
+        const highlights = document.getElementById('prodHighlights').value.split(',').map(item => item.trim());
+        const description = document.getElementById('prodDesc').value;
+
+        const fileMain = document.getElementById('imgMain').files[0];
+        const fileSub1 = document.getElementById('imgSub1').files[0];
+        const fileSub2 = document.getElementById('imgSub2').files[0];
+        const fileSub3 = document.getElementById('imgSub3').files[0];
+
+        let targetId = id ? id : Date.now().toString();
+
+        const submitBtn = document.getElementById('formSubmitBtn');
+        const originalBtnText = submitBtn.innerText;
+        submitBtn.disabled = true;
+        submitBtn.innerText = "ছবি আপলোড হচ্ছে...";
+
+        let urlMain, urlSub1, urlSub2, urlSub3;
+        try {
+            [urlMain, urlSub1, urlSub2, urlSub3] = await Promise.all([
+                uploadImageToStorage(fileMain, targetId, 'main'),
+                uploadImageToStorage(fileSub1, targetId, 'sub1'),
+                uploadImageToStorage(fileSub2, targetId, 'sub2'),
+                uploadImageToStorage(fileSub3, targetId, 'sub3')
+            ]);
+        } catch (error) {
+            alert("ছবি আপলোড করতে সমস্যা হয়েছে: " + error.message);
+            submitBtn.disabled = false;
+            submitBtn.innerText = originalBtnText;
+            return;
+        }
+
+        let finalImages = [];
+
+        if(id) {
+            const oldProduct = window.productsData[id];
+            finalImages[0] = urlMain ? urlMain : (oldProduct.images[0] || 'https://via.placeholder.com/220');
+            finalImages[1] = urlSub1 ? urlSub1 : (oldProduct.images[1] || finalImages[0]);
+            finalImages[2] = urlSub2 ? urlSub2 : (oldProduct.images[2] || finalImages[0]);
+            finalImages[3] = urlSub3 ? urlSub3 : (oldProduct.images[3] || finalImages[0]);
+        } else {
+            finalImages[0] = urlMain ? urlMain : 'https://via.placeholder.com/220';
+            finalImages[1] = urlSub1 ? urlSub1 : finalImages[0];
+            finalImages[2] = urlSub2 ? urlSub2 : finalImages[0];
+            finalImages[3] = urlSub3 ? urlSub3 : finalImages[0];
+        }
+
+        const productPayload = { title, price, category, searchName, images: finalImages, highlights, description };
+
+        // ফায়ারবেস রিয়েলটাইম ডাটাবেজে শুধু টেক্সট ও ছবির URL পুশ করা হচ্ছে (ছবির আসল ডেটা নয়)
+        if (window.dbSet && window.dbRef && window.database) {
+            window.dbSet(window.dbRef(window.database, 'products/' + targetId), productPayload)
+            .then(() => {
+                alert(id ? "পণ্য সফলভাবে আপডেট করা হয়েছে!" : "নতুন পণ্য সফলভাবে যোগ করা হয়েছে!");
+                document.getElementById('productForm').reset();
+                document.getElementById('prodId').value = '';
+                document.getElementById('formTitle').innerText = "নতুন পণ্য যোগ করুন";
+            })
+            .catch((error) => {
+                alert("ডাটাবেজে সেভ করতে সমস্যা হয়েছে: " + error.message);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "সংযোজন করুন";
+            });
+        } else {
+            alert("ফায়ারবেস ডাটাবেজ এখনো কানেক্ট হয়নি!");
+            submitBtn.disabled = false;
+            submitBtn.innerText = originalBtnText;
+        }
+    }
+
+    function editProduct(event, id) {
+        event.stopPropagation();
+        const product = window.productsData[id];
+        document.getElementById('prodId').value = id;
+        document.getElementById('prodTitle').value = product.title;
+        document.getElementById('prodPrice').value = product.price;
+        document.getElementById('prodSearchName').value = product.searchName;
+        document.getElementById('prodCategory').value = product.category;
+        document.getElementById('prodHighlights').value = product.highlights.join(', ');
+        document.getElementById('prodDesc').value = product.description;
+
+        document.getElementById('formTitle').innerText = "পণ্য এডিট করুন (নতুন ছবি না দিলে আগেরটাই থাকবে)";
+        document.getElementById('formSubmitBtn').innerText = "আপডেট করুন";
+        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteProduct(event, id) {
+        event.stopPropagation();
+        if(confirm("আপনি কি নিশ্চিতভাবে এই পণ্যটি ডিলিট করতে চান?")) {
+            if (window.dbRemove && window.dbRef && window.database) {
+                window.dbRemove(window.dbRef(window.database, 'products/' + id))
+                .then(() => {
+                    alert("পণ্যটি ডিলিট করা হয়েছে।");
+                });
+            }
+        }
+    }
+
+    function filterProducts() {
+        const searchInput = document.getElementById('search-input');
+        const searchText = searchInput.value.toLowerCase().trim();
+        const activeCategory = document.querySelector('#category-list a.active').getAttribute('data-category');
+        const cards = document.querySelectorAll('.product-card');
+        const resultCount = document.getElementById('result-count');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name').toLowerCase();
+            const category = card.getAttribute('data-category');
+
+            if ((activeCategory === 'all' || category === activeCategory) && name.includes(searchText)) {
+                card.style.display = 'flex';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        resultCount.textContent = `${convertToBanglaNumber(visibleCount)}  টি পণ্য পাওয়া গেছে`;
+    }
+
+    function convertToBanglaNumber(num) {
+        const digits = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+        return num.toString().split('').map(d => digits[d] || d).join('');
+    }
+
+    document.getElementById('search-btn').addEventListener('click', filterProducts);
+    document.getElementById('search-input').addEventListener('keyup', (e) => { if (e.key === 'Enter') filterProducts(); });
+
+    const categoryLinks = document.querySelectorAll('#category-list a');
+    categoryLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            categoryLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            filterProducts();
+        });
+    });
+
+    function openProductDetails(id) {
+        const product = window.productsData[id];
+        if(!product) return;
+
+        document.getElementById('modalTitle').innerText = product.title;
+        document.getElementById('modalPrice').innerText = product.price;
+        document.getElementById('modalDesc').innerText = product.description;
+        
+        const imgs = product.images || [];
+        const dImg = imgs[0] || 'https://via.placeholder.com/280';
+
+        document.getElementById('modalMainImg').src = dImg;
+        document.getElementById('mThumb1').src = imgs[0] || dImg;
+        document.getElementById('mThumb2').src = imgs[1] || dImg;
+        document.getElementById('mThumb3').src = imgs[2] || dImg;
+        document.getElementById('mThumb4').src = imgs[3] || dImg;
+
+        document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+        document.getElementById('mThumb1').classList.add('active');
+
+        const container = document.getElementById('modalHighlights');
+        container.innerHTML = "";
+        product.highlights.forEach(h => {
+            let li = document.createElement('li');
+            li.innerText = h;
+            container.appendChild(li);
+        });
+
+        document.getElementById('productModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('productModal').style.display = 'none';
+    }
+
+    function changeModalImage(el) {
+        document.getElementById('modalMainImg').src = el.src;
+        document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function sendWhatsApp(action) {
+        let phone = "8801737550239";
+        let title = document.getElementById('modalTitle').innerText;
+        let price = document.getElementById('modalPrice').innerText;
+        let msg = `হ্যালো, আমি এই পণ্যটি অর্ডার করতে চাই:\n\nপণ্য: ${title}\nমূল্য: ${price}\nঅ্যাকশন: ${action}`;
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById('productModal');
+        if (event.target == modal) closeModal();
+    }
+</script>
+
+</body>
+</html>
